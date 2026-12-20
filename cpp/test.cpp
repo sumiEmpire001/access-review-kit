@@ -7,6 +7,7 @@ int main() {
   assert(evaluate(r,500,true)==DENY);
   assert(evaluate(r,501,true)==DENY);
   assert(evaluate(r,499,false)==DENY);
+  assert(evaluate(r,500u+0x80000000u,true)==DENY);
   r.active=false; assert(evaluate(r,499,true)==DENY);
   r.active=true; r.reviewer_approved=false; assert(evaluate(r,499,true)==DENY);
   r.reviewer_approved=true; r.subject=0; assert(evaluate(r,499,true)==DENY);
