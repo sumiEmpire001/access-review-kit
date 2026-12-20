@@ -8,7 +8,7 @@ inline Decision evaluate(const Record& r,std::uint32_t now,bool clock_valid) {
   if(!clock_valid || !valid(r) || !r.active || !r.reviewer_approved) return DENY;
   // Expiry comparison assumes records and now share a monotonic epoch and are within half-range.
   const std::uint32_t age=now-r.expires_at;
-  if(age < 0x80000000u) return DENY;
-  return APPROVE;
+  if(age == 0x80000000u) return DENY; // ambiguous half-range ordering is never approved
+  return age > 0x80000000u ? APPROVE : DENY;
 }
 }
